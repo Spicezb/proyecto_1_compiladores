@@ -1,0 +1,15 @@
+Compiladores e Intérpretes - Verano 2026
+
+Estudiantes:
+
+Sebastián Aguilar Villalobos - 2025072110
+
+Xavier Céspedes Alvarado - 2025102887
+
+Proyecto #1 - Análisis Léxico
+
+Fecha de entrega: 
+
+Estatus de la entrega:
+
+(debe ser CONGRUENTE con la solución entregada): [Deplorable|Regular|Buena|MuyBuena|Excelente|Superior]
