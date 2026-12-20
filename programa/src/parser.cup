@@ -1,0 +1,86 @@
+import java_cup.runtime.*;
+
+parser code {:
+    // Configuración provisional del parser.
+:};
+
+// Terminales
+
+// Palabras reservadas
+
+terminal GLOBAL;
+terminal LOCAL;
+terminal FUNCION;
+terminal MAIN;
+terminal TIPO_COAL;
+terminal LEER;
+terminal ESCRIBIR;
+terminal IF;
+terminal ELIF;
+terminal ELSE;
+terminal LOOP;
+terminal EXIT;
+terminal WHEN;
+terminal END;
+terminal SWITCH;
+terminal RETURN;
+terminal BREAK;
+
+// Tipos de dato
+
+terminal TIPO_ENTERO;
+terminal TIPO_FLOTANTE;
+terminal TIPO_BOOLEANO;
+terminal TIPO_CARACTER;
+terminal TIPO_CADENA;
+
+// Literales
+
+terminal BOOLEANO;
+terminal IDENTIFICADOR;
+terminal ENTERO;
+terminal FLOTANTE;
+terminal CARACTER;
+terminal CADENA;
+
+// Operadores aritméticos
+
+terminal SUMA;
+terminal RESTA;
+terminal MULTIPLICACION;
+terminal DIVISION;
+terminal DIVISION_ENTERA;
+terminal POTENCIA;
+terminal MODULO;
+terminal INCREMENTO;
+terminal DECREMENTO;
+
+// Operadores relacionales
+
+terminal MENOR_QUE;
+terminal MENOR_IGUAL;
+terminal MAYOR_QUE;
+terminal MAYOR_IGUAL;
+terminal IGUAL;
+terminal DIFERENTE;
+
+// Operadores lógicos
+
+terminal AND;
+terminal OR;
+terminal NOT;
+
+// Asignación 
+
+terminal ASIGNACION;
+
+// Delimitadores y símbolos
+
+terminal INICIO_BLOQUE;
+terminal FIN_BLOQUE;
+terminal PARENTESIS_IZQ;
+terminal PARENTESIS_DER;
+terminal CORCHETE_IZQ;
+terminal CORCHETE_DER;
+terminal FIN_EXPRESION;
+terminal COMA;
