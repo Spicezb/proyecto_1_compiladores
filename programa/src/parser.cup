@@ -84,3 +84,13 @@ terminal CORCHETE_IZQ;
 terminal CORCHETE_DER;
 terminal FIN_EXPRESION;
 terminal COMA;
+
+
+// No terminal inicial
+non terminal programa;
+
+// Símbolo inicial 
+start with programa;
+
+// Producción mínima indicada por el profesor
+programa ::= ;
