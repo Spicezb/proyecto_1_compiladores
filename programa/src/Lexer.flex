@@ -6,11 +6,19 @@ import java_cup.runtime.Symbol;
 
 %public
 %class Lexer
-%unicode             // Permite reconocer caracteres unicode, importante para los símbolos
-%cup                
-%line                // Para el contador de líneas
-%column              // Para el contador de columnas
-%xstate CADENA       // Son estados exclusivos para que no implementen las reglas generales
+
+// Permite reconocer caracteres unicode, importante para los símbolos
+%unicode             
+%cup   
+
+// Para el contador de líneas             
+%line                
+
+// Para el contador de columnas
+%column
+
+// Son estados exclusivos para que no implementen las reglas generales
+%xstate CADENA       
 %xstate CARACTER
 %xstate COMENTARIO
 %xstate RECUPERACION
@@ -35,7 +43,7 @@ RESTO_LINEA = [^\r\n]+
 COMENTARIO_LINEA = \|[^\r\n]*
 IDENTIFICADOR = [a-zA-Z_][a-zA-Z0-9_]*
 ENTERO = 0|[1-9][0-9]*
-FLOTANTE = 0\.0|(0|[1-9][0-9]*)\.[0-9]*[1-9]
+FLOTANTE = (0|[1-9][0-9]*)\.([0-9]*[1-9]|0)
 INCREMENTO = "++"
 DECREMENTO = "--"
 SUMA = "+"
@@ -118,6 +126,8 @@ COMA = ","
 "when"               { return symbol(sym.WHEN, yytext()); }
 "end"                { return symbol(sym.END, yytext()); }
 "switch"             { return symbol(sym.SWITCH, yytext()); }
+"case"               { return symbol(sym.CASE, yytext()); }
+"default"            { return symbol(sym.DEFAULT, yytext()); }
 "return"             { return symbol(sym.RETURN, yytext()); }
 "break"              { return symbol(sym.BREAK, yytext()); }
 
@@ -135,6 +145,18 @@ COMA = ","
 "false"              { return symbol(sym.BOOLEANO, yytext()); }
 
 // Números
+
+[0-9]+[a-zA-Z_][a-zA-Z0-9_]* { System.err.println("Error léxico: identificador inválido '" + yytext() + "' en línea " + (yyline + 1) + ", columna " + (yycolumn + 1));
+    yybegin(RECUPERACION); 
+}  // Evita reconocer entero e identificador al tener algo como 9abc
+
+0[0-9]+(\.[0-9]+)? { System.err.println("Error léxico: número inválido '" + yytext() + "' en línea " + (yyline + 1) + ", columna " + (yycolumn + 1)); 
+    yybegin(RECUPERACION); 
+}      // Evita algo como 012.01
+
+(0|[1-9][0-9]*)\.[0-9]+0 { System.err.println("Error léxico: número flotante inválido '" + yytext() + "' en línea " + (yyline + 1) + ", columna " + (yycolumn + 1));
+    yybegin(RECUPERACION);
+}     // Evita cosas como .00 o .50
 
 {FLOTANTE}           { return symbol(sym.FLOTANTE, yytext()); }
 {ENTERO}             { return symbol(sym.ENTERO, yytext()); }
@@ -241,8 +263,9 @@ COMA = ","
         caracterInvalido = true;
     }
 
-    {SALTO_LINEA} {                  // No se permiten saltos de línea dentro del caracter
-        caracterInvalido = true;
+    {SALTO_LINEA} {
+    System.err.println("Error léxico: caracter sin cerrar en línea " + lineaInicio + ", columna " + columnaInicio);
+    yybegin(YYINITIAL);
     }
 
     <<EOF>> {

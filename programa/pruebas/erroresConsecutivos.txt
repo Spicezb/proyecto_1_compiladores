@@ -1,0 +1,3 @@
+loc int bolsas Ͱ 8 @ # 99»
+loc int limones Ͱ 5 # @ 88»
+loc int porciones Ͱ 3»

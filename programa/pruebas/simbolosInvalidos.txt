@@ -1,0 +1,5 @@
+loc int bolsas Ͱ 5»
+loc int ceviches Ͱ 2 @ 3»
+loc int limones Ͱ 4»
+loc int salsas Ͱ 6 # 7»
+loc int pedidos Ͱ 9»

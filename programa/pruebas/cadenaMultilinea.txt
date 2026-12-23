@@ -1,0 +1,3 @@
+loc str pedido Ͱ "caldosa con
+mucho limon"»
+loc int porciones Ͱ 3»

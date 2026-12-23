@@ -25,6 +25,8 @@ terminal END;
 terminal SWITCH;
 terminal RETURN;
 terminal BREAK;
+terminal CASE;
+terminal DEFAULT;
 
 // Tipos de dato
 

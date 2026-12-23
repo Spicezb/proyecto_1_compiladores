@@ -1,0 +1,7 @@
+c c2 caldosa_3 CEVICHE
+glob_ navidadCaldosa trueSalsa potLimon
+IF Glob true false
+8caldosas
+bolsa$ceviche
+ñame
+loc int pedidoFinal Ͱ 1»

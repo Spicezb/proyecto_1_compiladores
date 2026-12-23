@@ -1,0 +1,3 @@
+loc char sabor Ͱ 'p
+loc int precio Ͱ 1750»
+loc int costo Ͱ 1200»

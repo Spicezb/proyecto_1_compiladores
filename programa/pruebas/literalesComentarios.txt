@@ -1,0 +1,9 @@
+loc char inicial Ͱ 'c'»
+loc char salto Ͱ '\n'»
+loc str bolsa Ͱ "caldosa con ceviche"»
+| Exprimir limon: el comentario no produce tokens
+loc int precio Ͱ 1750» | Precio de la caldosa
+¡ Preparar la caldosa
+agregar ceviche y limon
+y servir sin generar tokens !
+show єbolsaэ»

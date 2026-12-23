@@ -1,2 +1,13 @@
 # Archivos compilados de Java
 *.class
+
+# Resultados temporales de pruebas
+programa/ResultadosLexer/
+programa/resultados/
+
+# Archivos compilados
+programa/bin/
+*.class
+
+# Respaldos de JFlex
+*.java~

@@ -1,0 +1,3 @@
+loc str pedido Ͱ "caldosa con ceviche
+loc int porciones Ͱ 2»
+loc int precio Ͱ 1800»

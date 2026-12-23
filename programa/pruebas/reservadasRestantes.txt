@@ -1,0 +1,3 @@
+coal get show if elif else loop
+exit when end switch return break
+ifCaldosa elifLimon elseCeviche loopBolsa exitPedido navidadCaldosa

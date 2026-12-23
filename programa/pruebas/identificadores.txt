@@ -1,0 +1,4 @@
+glob loc gift navidad
+int float bool char str true false
+bolsas caldosa_2 _ceviche giftCaldosa ifelseLimon salsaPicante limones_4
+pot mod

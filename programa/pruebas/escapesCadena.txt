@@ -1,0 +1,3 @@
+loc str receta Ͱ "ceviche\nlimon"»
+loc str salsa Ͱ "salsa\qpicante"»
+loc str nota Ͱ "poner\tlimon"»

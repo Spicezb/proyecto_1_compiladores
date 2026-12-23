@@ -1,0 +1,6 @@
+loc char aderezo Ͱ ''»
+loc int precioUno Ͱ 1800»
+loc char relleno Ͱ 'ab'»
+loc int precioDos Ͱ 2200»
+loc char marca Ͱ '\q'»
+loc int precioTres Ͱ 2500»

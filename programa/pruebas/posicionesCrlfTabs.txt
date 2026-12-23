@@ -1,0 +1,2 @@
+loc	int	bolsas Ͱ 6»
+loc	float	precio Ͱ 2.5»
