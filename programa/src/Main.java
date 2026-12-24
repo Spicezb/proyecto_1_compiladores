@@ -70,8 +70,10 @@ public class Main {
                     escritor.newLine();
                     totalTokens++;
                 }
-
-                System.out.println("Tokens encontrados: " + totalTokens);
+                int errores = lexer.getErroresLexicos();
+                System.out.println("");
+                System.out.println("Tokens válidos encontrados: " + totalTokens);
+                System.out.println("Errores encontrados: " + errores);
                 System.out.println("Reporte generado: " + salida);
                 System.out.println("Nota: los errores lexicos, si existen, aparecen en la consola.");
             }

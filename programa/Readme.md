@@ -1,17 +1,28 @@
-Tener instalado JDK 25 o compatible.
+# Documentación técnica para la ejecución del proyecto
 
-Los archivos de las dependencias se encuentran en /lib
+## Requisitos previos
+- Tener instalado JDK 25 u otra versión compatible.
 
-Los archivos build.bat y run.bat sirven para compilar y ejecutar el programa sin la necesidad de escribir cada uno de los comandos uno a uno cada vez que se necesite compilar y ejecutar.
+## Dependecias utilizadas:
+- JFlex 1.9.1
+- CUP 0.11b
 
-Se corren desde programa/ con:
+Los archivos de las dependencias se encuentran en `/lib`
+
+## Archivos .bat
+
+Los archivos .bat sirven para simplificar la ejecución de los comandos, ya que son bastante complejos. Estos permiten ejecutar los comandos necesarios sin tener que escribir uno por uno.
+
+Se corren desde `programa/` con:
 
 ```bash
 .\build.bat
-.\run.bat
+.\run.bat nombre_archivo.txt
+.\pruebas.bat
 ```
 
-Dependecias:
+### Resumen de archivos .bat
 
-- JFlex 1.9.1
-- CUP 0.11b
+- `build.bat` se encarga de compilar el proyecto.
+- `run.bat` ejecuta el análisis léxico sobre el archivo especificado, el resultado se guarda en `resultado/`. Dicho archivo debe añadirse previamente a la carpeta `pruebas/`.
+- `pruebas.bat` ejecuta la totalidad de las pruebas y muestra los resultados en la terminal. 

@@ -422,6 +422,11 @@ public class Lexer implements java_cup.runtime.Scanner {
     private int lineaInicio;
     private int columnaInicio;
     private boolean caracterInvalido = false;
+    private int erroresLexicos = 0;
+
+    public int getErroresLexicos() {
+    return erroresLexicos;
+    }
 
 
   /**
@@ -846,11 +851,13 @@ public class Lexer implements java_cup.runtime.Scanner {
             switch (zzLexicalState) {
             case CADENA: {
               System.err.println("Error léxico: cadena sin cerrar. Línea " + lineaInicio + ", columna " + columnaInicio);
+        erroresLexicos++;
         return new Symbol(sym.EOF);
             }  // fall though
             case 163: break;
             case CARACTER: {
               System.err.println("Error léxico: caracter sin cerrar. Línea " + lineaInicio + ", columna " + columnaInicio);
+        erroresLexicos++;
         return new Symbol(sym.EOF);
             }  // fall though
             case 164: break;
@@ -868,6 +875,7 @@ public class Lexer implements java_cup.runtime.Scanner {
           case 1:
             { System.err.println("Error léxico: símbolo no reconocido '" + yytext() + "' en línea " + (yyline + 1) + ", columna " + (yycolumn + 1));
 
+    erroresLexicos++;
     yybegin(RECUPERACION);
             }
           // fall through
@@ -1047,6 +1055,7 @@ public class Lexer implements java_cup.runtime.Scanner {
           case 104: break;
           case 31:
             { System.err.println("Error léxico: caracter sin cerrar en línea " + lineaInicio + ", columna " + columnaInicio);
+    erroresLexicos++;
     yybegin(YYINITIAL);
             }
           // fall through
@@ -1060,6 +1069,7 @@ public class Lexer implements java_cup.runtime.Scanner {
 
         } else {
             System.err.println("Error léxico: caracter inválido en línea " + lineaInicio + ", columna " + columnaInicio);
+            erroresLexicos++;
             yybegin(RECUPERACION);
         }
             }
@@ -1108,12 +1118,14 @@ public class Lexer implements java_cup.runtime.Scanner {
           case 114: break;
           case 41:
             { System.err.println("Error léxico: número inválido '" + yytext() + "' en línea " + (yyline + 1) + ", columna " + (yycolumn + 1)); 
+    erroresLexicos++;
     yybegin(RECUPERACION);
             }
           // fall through
           case 115: break;
           case 42:
             { System.err.println("Error léxico: identificador inválido '" + yytext() + "' en línea " + (yyline + 1) + ", columna " + (yycolumn + 1));
+    erroresLexicos++;
     yybegin(RECUPERACION);
             }
           // fall through
@@ -1180,6 +1192,7 @@ public class Lexer implements java_cup.runtime.Scanner {
           case 128: break;
           case 55:
             { System.err.println("Error léxico: número flotante inválido '" + yytext() + "' en línea " + (yyline + 1) + ", columna " + (yycolumn + 1));
+    erroresLexicos++;
     yybegin(RECUPERACION);
             }
           // fall through

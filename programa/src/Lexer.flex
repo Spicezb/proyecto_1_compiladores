@@ -33,6 +33,11 @@ import java_cup.runtime.Symbol;
     private int lineaInicio;
     private int columnaInicio;
     private boolean caracterInvalido = false;
+    private int erroresLexicos = 0;
+
+    public int getErroresLexicos() {
+    return erroresLexicos;
+    }
 %}
 
 // Expresiones regulares o macros -------------------------
@@ -147,14 +152,17 @@ COMA = ","
 // Números
 
 [0-9]+[a-zA-Z_][a-zA-Z0-9_]* { System.err.println("Error léxico: identificador inválido '" + yytext() + "' en línea " + (yyline + 1) + ", columna " + (yycolumn + 1));
+    erroresLexicos++;
     yybegin(RECUPERACION); 
 }  // Evita reconocer entero e identificador al tener algo como 9abc
 
 0[0-9]+(\.[0-9]+)? { System.err.println("Error léxico: número inválido '" + yytext() + "' en línea " + (yyline + 1) + ", columna " + (yycolumn + 1)); 
+    erroresLexicos++;
     yybegin(RECUPERACION); 
 }      // Evita algo como 012.01
 
 (0|[1-9][0-9]*)\.[0-9]+0 { System.err.println("Error léxico: número flotante inválido '" + yytext() + "' en línea " + (yyline + 1) + ", columna " + (yycolumn + 1));
+    erroresLexicos++;
     yybegin(RECUPERACION);
 }     // Evita cosas como .00 o .50
 
@@ -228,6 +236,7 @@ COMA = ","
 
     <<EOF>> {
         System.err.println("Error léxico: cadena sin cerrar. Línea " + lineaInicio + ", columna " + columnaInicio);
+        erroresLexicos++;
         return new Symbol(sym.EOF);
     }
 
@@ -245,6 +254,7 @@ COMA = ","
 
         } else {
             System.err.println("Error léxico: caracter inválido en línea " + lineaInicio + ", columna " + columnaInicio);
+            erroresLexicos++;
             yybegin(RECUPERACION);
         }
 
@@ -265,11 +275,13 @@ COMA = ","
 
     {SALTO_LINEA} {
     System.err.println("Error léxico: caracter sin cerrar en línea " + lineaInicio + ", columna " + columnaInicio);
+    erroresLexicos++;
     yybegin(YYINITIAL);
     }
 
     <<EOF>> {
         System.err.println("Error léxico: caracter sin cerrar. Línea " + lineaInicio + ", columna " + columnaInicio);
+        erroresLexicos++;
         return new Symbol(sym.EOF);
     }
 }
@@ -293,6 +305,7 @@ COMA = ","
 . {
     System.err.println("Error léxico: símbolo no reconocido '" + yytext() + "' en línea " + (yyline + 1) + ", columna " + (yycolumn + 1));
 
+    erroresLexicos++;
     yybegin(RECUPERACION);
 }
 

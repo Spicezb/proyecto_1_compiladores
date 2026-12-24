@@ -1,0 +1,68 @@
+¡ PRUEBA COMPLETA DE TOKENS Y CINCO ERRORES LEXICOS !
+
+| Comentario de una linea: este texto debe ignorarse hasta el salto de linea.
+
+glob loc gift navidad coal get show if elif else loop exit when end switch case default return break
+int float bool char str
+true false
+
+| Identificadores
+contador nombre_variable _temporal variable123
+
+| Numeros enteros y flotantes
+0 1 25 900
+0.0 1.5 12.34 100.01
+
+| Cadenas y caracteres
+"Hola mundo"
+"Texto con espacios y 123"
+'a' 'Z' '7'
+
+| Operadores aritmeticos
++ - * / pot mod ++ --
+
+| Operadores relacionales
+< <= > >= == !=
+
+| Operadores logicos
+λ θ Σ
+
+| Simbolos de asignacion, bloques, parentesis especiales, indices y separadores
+Ͱ ¿ ?
+є expresion э
+ʃ ʅ
+»
+,
+
+| Ejemplos combinados
+int total Ͱ 10 + 20 * 3 »
+float promedio Ͱ 15.5 / 2.0 »
+if є total >= 30 λ true э ¿
+    show "Resultado correcto" »
+?
+switch є total э ¿
+    case 30 ¿
+        show 'S' »
+    ?
+    default ¿
+        show "Otro resultado" »
+    ?
+?
+
+int matriz Ͱ ¿ 1, 2, 3, 4 ?
+matrizʃ0, 1ʅ Ͱ 25 »
+resultado Ͱ matrizʃ1, 0ʅ + total »
+
+¡ Este es un comentario multilinea.
+Puede contener varias lineas y termina aqui. !
+
+| CINCO ERRORES LEXICOS INTENCIONALES
+9abc
+012
+10.50
+@
+456nombre
+
+| El analisis debe continuar despues de los errores
+int despuesDeErrores Ͱ 42 »
+show "El analizador continuo correctamente" »

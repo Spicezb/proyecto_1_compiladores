@@ -1,7 +1,7 @@
 @echo off
 title Compilación - Proyecto 1 - Compiladores e Intérpretes
+chcp 65001 > nul
 
-REM Ubicarse en la carpeta del proyecto
 cd /d "%~dp0"
 
 echo   Proyecto 1 - Compiladores e Intérpretes
@@ -32,7 +32,7 @@ if errorlevel 1 (
 echo.
 echo [2/3] Generando analizador léxico...
 
-java -jar lib\jflex-full-1.9.1.jar -d src src\lexer.flex
+java -jar "lib\jflex-full-1.9.1.jar" -d src src\Lexer.flex
 
 if errorlevel 1 (
     echo ERROR al ejecutar JFlex.
@@ -57,5 +57,3 @@ if errorlevel 1 (
 del sources.txt
 
 echo   compilación completada
-
-pause

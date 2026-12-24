@@ -1,17 +1,33 @@
 @echo off
-title Ejecución - Proyecto 1 - Compiladores e Intérpretes
+title Ejecución de prueba individual
+chcp 65001 > nul
 
-cd /d "%~dp0"
+if "%~1"=="" (
+    echo ERROR: Debe indicar el nombre de la prueba.
+    echo.
+    echo Uso: run.bat nombre_archivo.txt
+    exit /b 1
+)
 
-echo   Ejecutando analizador léxico
+set "ARCHIVO=pruebas\%~1"
 
-java -cp "bin;lib\java-cup-11b-20151001.jar" Main %*
+if not exist "%ARCHIVO%" (
+    echo ERROR: No se encontro el archivo "%ARCHIVO%".
+    exit /b 1
+)
+
+echo Ejecutando prueba: %~1
+echo.
+
+java "-Dstdout.encoding=UTF-8" "-Dstderr.encoding=UTF-8" ^
+    -cp "bin;lib\java-cup-11b-20151001.jar" ^
+    Main "%ARCHIVO%"
 
 if errorlevel 1 (
     echo.
     echo ERROR durante la ejecución.
-    pause
     exit /b 1
 )
 
-pause
+echo.
+echo Prueba finalizada.

@@ -1,0 +1,14 @@
+int numeros Ͱ ¿ 10, 20, 30, 40 ?
+float precios Ͱ ¿ 10.5, 20.75, 30.25 ?
+
+numerosʃ0, 1ʅ
+preciosʃ1, 2ʅ
+
+numerosʃ0, 1ʅ Ͱ 25
+preciosʃ1, 2ʅ Ͱ 99.99
+
+int matriz Ͱ ¿ 1, 2, 3, 4 ?
+float temperaturas Ͱ ¿ 18.5, 22.0, 25.75 ?
+
+resultado Ͱ numerosʃ0, 1ʅ + numerosʃ1, 0ʅ
+promedio Ͱ preciosʃ0, 0ʅ / 2

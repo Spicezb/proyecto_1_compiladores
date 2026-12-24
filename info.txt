@@ -10,6 +10,8 @@ Proyecto #1 - Análisis Léxico
 
 Fecha de entrega: 
 
+24/12/2026
+
 Estatus de la entrega:
 
-(debe ser CONGRUENTE con la solución entregada): [Deplorable|Regular|Buena|MuyBuena|Excelente|Superior]
+Excelente
